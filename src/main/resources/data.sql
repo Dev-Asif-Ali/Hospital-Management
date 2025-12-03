@@ -1,7 +1,7 @@
 INSERT INTO patient (first_name, last_name, gender, blood_group)
 VALUES
-    ('Sheebu', 'Asif', 'Female', 'AB-Positive'),
-    ('Sharath', 'Vegya', 'Male', 'O-Positive'),
-    ('Ather', 'Reh', 'Male', 'AB-Negative'),
-    ('Kabir', 'Singh', 'Male', 'A+')
-    ON CONFLICT DO NOTHING;
+    ('Sheebu', 'Asif', 'Female', 'A_POSITIVE'),
+    ('Sharath', 'Vegya', 'Male', 'O_POSITIVE'),
+    ('Ather', 'Reh', 'Male', 'B_NEGATIVE'),
+    ('Kabir', 'Singh', 'Male', 'A_NEGATIVE');
+
