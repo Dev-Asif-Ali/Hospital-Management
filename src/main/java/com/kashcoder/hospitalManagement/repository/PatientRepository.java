@@ -44,7 +44,7 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
     // -------------------- JPQL ORDER BY Query --------------------
 // Fetch all patients in ascending order of age.
 // Works on entity field "age".
-    @Query("SELECT p FROM Patient p ORDER BY p.age ASC")
+    @Query("SELECT p FROM Patient p ORDER BY p.id ASC")
     List<Patient> findAllOrderByAgeJPQL();
 
     // -------------------- JPQL WITH MULTIPLE CONDITIONS --------------------
