@@ -3,13 +3,20 @@ package com.kashcoder.hospitalManagement.entities;
 
 import com.kashcoder.hospitalManagement.entities.type.BloodGroupType;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 import lombok.ToString;
+import org.springframework.data.repository.cdi.Eager;
 
+import java.lang.reflect.Type;
 import java.time.LocalDateTime;
+import java.util.List;
 
 
 @Entity
 @ToString
+@Getter
+@Setter
 @Table(
         name = "patient",
         uniqueConstraints = {
@@ -40,6 +47,16 @@ public class Patient {
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
+
+    //owning side ------------------>
+
+    @OneToOne(cascade = {CascadeType.ALL}, fetch = FetchType.EAGER, orphanRemoval = true)
+    @JoinColumn(name = "insurance_no")
+    private Insurance insurance;
+
+    @OneToMany(mappedBy = "patient", cascade = {CascadeType.REMOVE}, orphanRemoval = true, fetch = FetchType.EAGER)
+//    @ToString.Exclude
+    private List<Appointment> appointments;
 }
 
 

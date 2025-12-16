@@ -92,4 +92,36 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
     @Query(value = "DELETE FROM patient WHERE id = :id", nativeQuery = true)
     int deleteByIdNative(@Param("id") Long id);
 
+
+    // <-------------------- N+1 Query Problem Solution -------------------->
+//
+// This query fetches Patients along with their Appointments and
+// each Appointment's Doctor in a single SQL query.
+//
+// Explanation:
+// 1. LEFT JOIN FETCH p.appointments
+//    - Fetches all appointments for each patient eagerly
+//    - Prevents additional queries when accessing p.getAppointments()
+//
+// 2. LEFT JOIN FETCH a.doctor
+//    - Fetches the doctor associated with each appointment
+//    - Prevents extra queries when accessing appointment.getDoctor()
+//
+// 3. DISTINCT keyword
+//    - Eliminates duplicate Patient records caused by joining
+//      a collection (one patient can have many appointments)
+//
+// Result:
+// - Solves the N+1 query problem by loading:
+//   Patient → Appointments → Doctor
+//   in a single database call
+// - Patients without appointments are still included
+//
+// Note:
+// - Pagination should NOT be used with FETCH JOIN on collections
+// - Best suited for small to medium datasets
+//
+    @Query("SELECT DISTINCT p FROM Patient p LEFT JOIN FETCH p.appointments a LEFT JOIN FETCH a.doctor")
+    List<Patient> findAllWithAppointments();
+
 }
